@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Language Converter</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MediaPipe Libraries via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <h1>Sign to Text</h1>
+        <p>Translate your signs into text instantly using AI.</p>
+      </header>
+
+      <main>
+        <section class="video-section">
+          <div class="video-container">
+            <!-- Hidden video elements to process camera feed -->
+            <video class="input_video" style="display: none;" playsinline></video>
+            <!-- Canvas to draw output -->
+            <canvas class="output_canvas" width="640" height="480"></canvas>
+            
+            <div class="recording-indicator">
+              <span class="dot"></span> Live
+            </div>
+            <div class="loading" id="loading">Initializing Camera...</div>
+          </div>
+        </section>
+
+        <section class="translation-section">
+          <div class="glass-panel">
+            <h2>Detected Gesture</h2>
+            <div id="gesture-output" class="output-text">Waiting...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
